@@ -1,0 +1,122 @@
+{% extends 'cats/base.html' %}
+{% block title %}
+    {{cat.name}} Details
+{% endblock %}
+
+{% block content %}
+
+    <h1>
+        {{cat.name}}
+    </h1>
+
+    <div class="inline-actions">
+        <p>
+            <a href="{% url 'edit_cat' cat.id %}" class="btn-link">Edit Cat</a>
+        </p>
+        <form method="POST" action="{% url 'delete_cat' cat.id %}">
+            {% csrf_token %}
+            <button type="Submit">Delete Cat</button>
+        </form>
+    </div>
+
+    {% if cat.photo %}
+        <img src="{{ cat.photo.url }}" alt="{{ cat.name }}" width="200">
+    {% endif %}
+
+    <p><strong>Age:</strong> {{ cat.age }}</p>
+    <p><strong>Breed:</strong> {{ cat.breed }}</p>
+    <p><strong>Personality:</strong> {{ cat.get_personality_type_display }}</p>
+    <p><strong>Status:</strong> {{ cat.get_status_display }}</p>
+
+    <h2>Diet</h2>
+    {% if diet %}
+        <p><strong>Food:</strong> {{ diet.food_type }}</p>
+        <p><strong>Frequency:</strong> {{ diet.frequency }}</p>
+        <p><strong>Restrictions:</strong> {{ diet.food_restrictions | default:"None" }}</p>
+    {% else %}
+        <p>No diet information yet.</p>
+    {% endif %}
+
+    <h2>Active Medications</h2>
+    <p><a href="{% url 'assign_medication' cat.id %}">Assign Medication</a></p>
+    <ul>
+        <div class="inline-actions">
+            {% for med in medications %}
+                <li>{{ med.med_name }} - {{ med.dose }} ({{ med.frequency }})
+                    <a href="{% url 'edit_medication' med.id %}">Edit</a>
+                    <form method="POST" action="{% url 'toggle_medication' med.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Mark Inactive</button>
+                    </form>
+                    <form method="POST" action="{% url 'delete_medication' med.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                </li>
+            {% empty %}
+                <p>No active medications.</p>
+            {% endfor %}
+        </div>
+    </ul>
+
+    <p>
+        {% if show_inactive %}
+            <a href="{% url 'cat_detail' cat.id %}">
+                Hide Inactive Medications ({{ inactive_medications | length }})
+            </a>
+        {% else %}
+            <a href="{% url 'cat_detail' cat.id %}?show_inactive=1">
+                Show Inactive Medications ({{ inactive_medications | length }})
+            </a>
+        {% endif %}
+    </p>
+
+    {% if show_inactive %}
+        <div>
+            <h3>
+                Inactive Medications
+            </h3>
+            <ul>
+                <div class="inline-actions">
+                    {% for med in inactive_medications %}
+                        <li>
+                            {{ med.med_name }} - {{med.dose}} ({{med.frequency}})
+                            <a href="{% url 'edit_medication' med.id %}">Edit</a>
+                            <form method="POST" action="{% url 'toggle_medication' med.id %}">
+                                {% csrf_token %}
+                                <button type="submit">Mark Active</button>
+                            </form>
+                            <form method="POST" action="{% url 'delete_medication' med.id %}">
+                                {% csrf_token %}
+                                <button type="submit">Delete</button>
+                            </form>
+                        </li>
+                    {% empty %}
+                        <li>No inactive medications.</li>
+                    {% endfor %}
+                </div>
+            </ul>
+        </div>
+    {% endif %}
+
+    <h2>Medical History</h2>
+    <p><a href="{% url 'add_medical_record' cat.id %}">Add Medical Record</a></p>
+    <ul>
+        <div class="inline-actions">
+            {% for record in history %}
+                <li>
+                    <strong>{{ record.date }}</strong> - {{ record.get_medical_procedure_display }}: {{ record.notes }}
+                    <a href="{% url 'edit_medical_record' record.id %}">Edit</a>
+                    <form method="POST" action="{% url 'delete_medical_record' record.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                </li>
+            {% empty %}
+                <p>No medical records yet.</p>
+            {% endfor %}
+
+        </div>
+    </ul>
+
+{% endblock %}

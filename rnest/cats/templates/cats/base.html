@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            {% block title %}
+            Robin's Nest of Indy
+            {% endblock %}
+        </title>
+        <link rel="stylesheet" type="text/css" href="{% static 'css/cats.css' %}">
+    </head>
+    <body>
+        <nav>
+            <a href="{% url 'cat_gallery' %}">Gallery</a>
+            <a href="{% url 'add_cat' %}">Add Cat</a>
+        </nav>
+        <hr>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </body>
+</html>

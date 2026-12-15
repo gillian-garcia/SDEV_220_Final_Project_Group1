@@ -1,0 +1,32 @@
+{% extends 'cats/base.html' %}
+{% block title %}
+    Add Cat
+{% endblock %}
+
+{% block content %}
+
+    <h1>
+        {% if is_edit %}
+            Edit Cat
+        {% else %}
+            Add Cat
+        {% endif %}
+    </h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3>Cat Information</h3>
+        {{ cat_form.as_p }}
+
+        <h3>Diet Information</h3>
+        {{ diet_form.as_p }}
+
+        <button type="submit">
+            {% if is_edit %}
+                Update Cat
+            {% else %}
+                Save
+            {% endif %}
+        </button>
+    </form>
+{% endblock %}

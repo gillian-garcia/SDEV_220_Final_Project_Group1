@@ -1,0 +1,25 @@
+{% extends 'cats/base.html' %}
+
+{% block title %}
+    Cat Gallery
+{% endblock %}
+
+{% block content %}
+    <h1>Cats</h1>
+    
+    {% for cat in cats %}
+        <div>
+            {% if cat.photo %}
+                <img src="{{ cat.photo.url }}" alt="{{ cat.name }}" width="150">
+            {% endif %}
+            <h2><a href="{% url 'cat_detail' cat.id %}">{{ cat.name }}</a></h2>
+            <p>
+                Age: {{ cat.age }} |
+                Breed: {{ cat.breed }} |
+                Status: {{ cat.get_status_display }} |
+            </p>
+        </div>
+    {% empty %}
+        <p>No cats yet.</p>
+    {% endfor %}
+{% endblock %}

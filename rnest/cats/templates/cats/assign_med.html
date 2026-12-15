@@ -1,0 +1,33 @@
+{% extends 'cats/base.html' %}
+
+{% block title %}
+    {% if is_edit %}
+        Edit Medication
+    {% else %}
+        Assign Medication
+    {% endif %}
+     - {{ cat.name }}
+{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'cat_detail' cat.id %}">Back to {{ cat.name }}</a></p>
+    <h1>
+        {% if is_edit %}
+            Edit Medication for {{ cat.name }}
+        {% else %}
+            Assign Medication to {{ cat.name }}
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">
+            {% if is_edit %}
+                Update Medication
+            {% else %}
+                Save Medication
+            {% endif %}
+        </button>
+    </form>
+{% endblock %}

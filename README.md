@@ -32,8 +32,11 @@ Python -m pip install --upgrade pip
 
 pip install -r requirements.txt
 
+**6. Apply database migrations**
+python manage.py makemigrations
+python manage.py migrate
 
-**6. Start the proyect**
+**7. Start the proyect**
 
 
 python manage.py runserver

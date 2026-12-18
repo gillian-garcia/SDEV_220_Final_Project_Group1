@@ -1,6 +1,9 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import Group
 from .models import Cat, Diet, Medication, MedicalHistory
 from .forms import CatForm, DietForm, MedicationForm, MedicalHistoryForm
 from .permissions import caregiver_required, is_caregiver
@@ -194,3 +197,16 @@ def delete_medical_record(request, record_id):
     cat_id = record.cat.id
     record.delete()
     return redirect('cat_detail', cat_id=cat_id)
+
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            volunteer_group, _ = Group.objects.get_or_create(name="Volunteer")
+            user.groups.add(volunteer_group)
+            login(request, user)
+            return redirect("cat_gallery")
+    else:
+        form = UserCreationForm()
+    return render(request, "cats/register.html", {"form":form})

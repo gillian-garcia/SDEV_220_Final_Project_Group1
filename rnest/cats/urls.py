@@ -14,4 +14,5 @@ urlpatterns = [
     path('medical_history/<int:record_id>/edit/', views.edit_medical_record, name='edit_medical_record'),
     path('cats/<int:cat_id>/edit/', views.edit_cat, name='edit_cat'),
     path('cats/<int:cat_id>/delete/', views.delete_cat, name='delete_cat'),
+    path('register/', views.register, name="register"),
 ]

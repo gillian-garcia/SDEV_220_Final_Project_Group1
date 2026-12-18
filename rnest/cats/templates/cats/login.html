@@ -1,0 +1,55 @@
+{% extends 'cats/base.html %}
+
+{% block_title %}
+    Login
+{% endblock %}
+
+{% blockcontent %}
+    <h1>Login</h1>
+
+    {% if form.non_field_errors %}
+        <div class="error-messages">
+            {% for error in form.non_field_errors %}
+                <p>
+                    {{ error }}
+                </p>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        <div>
+            <label for="{{ form.username.id_for_label }}">
+                Username:
+            </label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <p>
+                    {{form.username.errors}}
+                </p>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.password.id_for_label }}">
+                Password:
+            </label>
+
+            {{ form.password }}
+            {% if form.password.errors %}
+                <p>
+                    {{ form.password.errors }}
+                </p>
+            {% endif %}
+        </div>
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit">Log In</button>
+    </form>
+{% endblock %}

@@ -1,12 +1,21 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.decorators.http import require_POST
+from django.contrib.auth.decorators import login_required
 from .models import Cat, Diet, Medication, MedicalHistory
 from .forms import CatForm, DietForm, MedicationForm, MedicalHistoryForm
+from .permissions import caregiver_required, is_caregiver
+
 
 # Create your views here.
 def cat_gallery(request):
     cats = Cat.objects.all()
-    return render(request, 'cats/cat_gallery.html', {'cats': cats}) 
+
+    context = {
+        "cats": cats,
+        "is_caregiver": is_caregiver(request.user),
+    }
+    
+    return render(request, 'cats/cat_gallery.html', context) 
 
 def cat_detail(request, cat_id):
     cat = get_object_or_404(Cat, id=cat_id)
@@ -16,15 +25,18 @@ def cat_detail(request, cat_id):
     inactive_medications = cat.medications.filter(active=False)
     show_inactive = request.GET.get('show_inactive') == '1'
 
-    return render(request, 'cats/cat_detail.html', {
+    context = {
         'cat': cat,
         'diet': diet,
         'medications': medications,
         'history': history,
         'inactive_medications':inactive_medications,
-        'show_inactive':show_inactive
-    })
+        'show_inactive':show_inactive,
+        'is_caregiver': is_caregiver(request.user),
+    }
+    return render(request, 'cats/cat_detail.html', context)
 
+@caregiver_required
 def add_cat(request):
     if request.method == 'POST':
         cat_form = CatForm(request.POST, request.FILES)
@@ -47,6 +59,7 @@ def add_cat(request):
         'diet_form': diet_form,
     })
 
+@caregiver_required
 def assign_medication(request, cat_id):
     cat = get_object_or_404(Cat, id=cat_id)
     if request.method == 'POST':
@@ -64,6 +77,7 @@ def assign_medication(request, cat_id):
         'cat': cat,
     })
 
+@caregiver_required
 def add_medical_record(request, cat_id):
     cat = get_object_or_404(Cat, id=cat_id)
     if request.method == 'POST':
@@ -81,6 +95,7 @@ def add_medical_record(request, cat_id):
         'cat': cat,
     })
 
+@caregiver_required
 def edit_cat(request, cat_id):
     cat = get_object_or_404(Cat, id=cat_id)
     diet_instance = getattr(cat, 'diet', None)
@@ -107,6 +122,7 @@ def edit_cat(request, cat_id):
         'is_edit': True,
     })
 
+@caregiver_required
 @require_POST
 def delete_cat(request, cat_id):
     cat = get_object_or_404(Cat, id=cat_id)
@@ -117,6 +133,7 @@ def delete_cat(request, cat_id):
     cat.delete()
     return redirect('cat_gallery')
 
+@caregiver_required
 def edit_medication(request, med_id):
     med = get_object_or_404(Medication, id=med_id)
 
@@ -135,6 +152,7 @@ def edit_medication(request, med_id):
         'is_edit': True,
     })
 
+@caregiver_required
 def edit_medical_record(request, record_id):
     record = get_object_or_404(MedicalHistory, id=record_id)
 
@@ -153,6 +171,7 @@ def edit_medical_record(request, record_id):
         'is_edit': True,
     })
 
+@caregiver_required
 @require_POST
 def toggle_medication(request, med_id):
     med = get_object_or_404(Medication, id=med_id)
@@ -160,6 +179,7 @@ def toggle_medication(request, med_id):
     med.save()
     return redirect('cat_detail', cat_id=med.cat.id)
 
+@caregiver_required
 @require_POST
 def delete_medication(request, med_id):
     med = get_object_or_404(Medication, id=med_id)
@@ -167,6 +187,7 @@ def delete_medication(request, med_id):
     med.delete()
     return redirect('cat_detail', cat_id=cat_id)
 
+@caregiver_required
 @require_POST
 def delete_medical_record(request, record_id):
     record = get_object_or_404(MedicalHistory, id=record_id)

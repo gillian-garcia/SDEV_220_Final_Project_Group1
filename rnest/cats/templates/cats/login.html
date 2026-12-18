@@ -1,10 +1,10 @@
-{% extends 'cats/base.html %}
+{% extends 'cats/base.html' %}
 
-{% block_title %}
+{% block title %}
     Login
 {% endblock %}
 
-{% blockcontent %}
+{% block content %}
     <h1>Login</h1>
 
     {% if form.non_field_errors %}

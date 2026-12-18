@@ -29,10 +29,55 @@
             {% endif %}
         </nav>
         <hr>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
 
-        <main>
-            {% block content %}
-            {% endblock %}
-        </main>
-    </body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Robin's Nest of Indy
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/cats.css' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="{% url 'cat_gallery' %}" class="brand">
+                <span class="brand-icon">RN</span>
+
+                <span class="brand-text">
+                    <strong>Robin's Nest</strong>
+                    <small>OF INDY · CAT RESCUE</small>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="{% url 'cat_gallery' %}">Cat Gallery</a>
+                <a href="{% url 'add_cat' %}" class="nav-button">
+                    + Add Cat
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Robin's Nest of Indy | Caring for cats, one life at a time.</p>
+    </footer>
+
+</body>
 </html>

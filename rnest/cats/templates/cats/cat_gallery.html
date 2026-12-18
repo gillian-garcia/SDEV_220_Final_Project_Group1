@@ -1,25 +1,44 @@
+
 {% extends 'cats/base.html' %}
 
 {% block title %}
-    Cat Gallery
+    Cat Gallery - Robin's Nest of Indy
 {% endblock %}
 
 {% block content %}
-    <h1>Cats</h1>
-    
-    {% for cat in cats %}
-        <div>
-            {% if cat.photo %}
-                <img src="{{ cat.photo.url }}" alt="{{ cat.name }}" width="150">
-            {% endif %}
-            <h2><a href="{% url 'cat_detail' cat.id %}">{{ cat.name }}</a></h2>
-            <p>
-                Age: {{ cat.age }} |
-                Breed: {{ cat.breed }} |
-                Status: {{ cat.get_status_display }} |
-            </p>
-        </div>
-    {% empty %}
-        <p>No cats yet.</p>
-    {% endfor %}
+
+    <h1>Our Cats</h1>
+    <p>Meet the cats currently receiving care at Robin's Nest of Indy.</p>
+
+    <div class="cat-gallery">
+
+        {% for cat in cats %}
+            <div class="cat-card">
+
+                {% if cat.photo %}
+                    <img src="{{ cat.photo.url }}" alt="{{ cat.name }}">
+                {% endif %}
+
+                <h2>
+                    <a href="{% url 'cat_detail' cat.id %}">
+                        {{ cat.name }}
+                    </a>
+                </h2>
+
+                <p><strong>Age:</strong> {{ cat.age }}</p>
+                <p><strong>Breed:</strong> {{ cat.breed }}</p>
+                <p><strong>Status:</strong> {{ cat.get_status_display }}</p>
+
+                <a href="{% url 'cat_detail' cat.id %}" class="btn-link">
+                    View Details
+                </a>
+
+            </div>
+
+        {% empty %}
+            <p class="empty-message">No cats yet. Add a cat to get started!</p>
+        {% endfor %}
+
+    </div>
+
 {% endblock %}

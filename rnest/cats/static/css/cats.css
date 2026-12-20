@@ -23,7 +23,7 @@ nav {
 }
 
 
-nav a, span {
+nav a, nav span {
     color: #ffffff;
     text-decoration: none;
     font-weight: 600;

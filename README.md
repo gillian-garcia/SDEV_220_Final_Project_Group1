@@ -1,3 +1,13 @@
+## Live Demo
+https://arandx.pythonanywhere.com/
+
+**Caregiver account:**
+
+username: johndoe
+
+password: User1234
+
+
 ## User Roles and Permissions
 ### Public
 - Can only browse the cat gallery and view basic cat profiles
